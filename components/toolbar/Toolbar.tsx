@@ -4,14 +4,6 @@ import { FC } from 'react'
 import { Editor } from '@tiptap/react';
 
 import {
-  ArchiveBoxXMarkIcon,
-  ChevronDownIcon,
-  PencilIcon,
-  Square2StackIcon,
-  TrashIcon,
-} from '@heroicons/react/16/solid'
-
-import {
     StrikethroughIcon,
     TextAlignLeftIcon,
     TextAlignCenterIcon,
@@ -29,10 +21,11 @@ const Toolbar: FC<{ editor: Editor | null}> = ({ editor }) => {
     }
   
     return (
-      <div className="ToolbarRoot" aria-label="Formatting options">
-        <div style={{ display: "flex"}}>
-          <div className="flex flex-row">
+      <div className="ToolbarRoot" role="toolbar" aria-label="Formatting options">
+        <div className="ToolbarInner">
+          <div className="ToolbarGroup" role="group" aria-label="Text style">
             <button
+              type="button"
               onClick={() => editor.chain().focus().toggleBold().run()}
               disabled={
                 !editor.can()
@@ -42,11 +35,13 @@ const Toolbar: FC<{ editor: Editor | null}> = ({ editor }) => {
                   .run()
               }
               className={editor.isActive('bold') ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}
-              value="bold" 
-              aria-label="Bold">
+              aria-pressed={editor.isActive('bold')}
+              aria-label="Bold"
+              title="Bold">
               <FontBoldIcon />
             </button>
             <button 
+              type="button"
               onClick={() => editor.chain().focus().toggleItalic().run()}
               disabled={
                 !editor.can()
@@ -56,11 +51,13 @@ const Toolbar: FC<{ editor: Editor | null}> = ({ editor }) => {
                   .run()
               }
               className={editor.isActive('italic') ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}
-                value="italic" 
-                aria-label="Italic">
+              aria-pressed={editor.isActive('italic')}
+              aria-label="Italic"
+              title="Italic">
               <FontItalicIcon />
             </button>
             <button
+              type="button"
               onClick={() => editor.chain().focus().toggleStrike().run()}
               disabled={
                 !editor.can()
@@ -70,39 +67,46 @@ const Toolbar: FC<{ editor: Editor | null}> = ({ editor }) => {
                   .run()
               }
               className={editor.isActive('strike') ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}
-              value="strikethrough"
+              aria-pressed={editor.isActive('strike')}
               aria-label="Strike through"
+              title="Strike through"
             >
               <StrikethroughIcon />
             </button>
           </div>
-      <div className="ToolbarSeparator" />
-      <div defaultValue="center" aria-label="Text alignment">
+      <div className="ToolbarSeparator" role="separator" aria-orientation="vertical" />
+      <div className="ToolbarGroup" role="group" aria-label="Text alignment">
         <button 
-          value="left"
+          type="button"
           aria-label="Left aligned"
+          title="Left aligned"
+          aria-pressed={editor.isActive({ textAlign: 'left' })}
           onClick={() => editor.chain().focus().setTextAlign('left').run()} className={editor.isActive({ textAlign: 'left' }) ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}>
             <TextAlignLeftIcon />
         </button>
         <button
+          type="button"
           onClick={() => editor.chain().focus().setTextAlign('center').run()} className={editor.isActive({ textAlign: 'center' }) ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}
-          value="center" 
-          aria-label="Center aligned">
+          aria-pressed={editor.isActive({ textAlign: 'center' })}
+          aria-label="Center aligned"
+          title="Center aligned">
           <TextAlignCenterIcon />
         </button>
         <button 
-          value="right" 
+          type="button"
           onClick={() => editor.chain().focus().setTextAlign('right').run()} className={editor.isActive({ textAlign: 'right' }) ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}
-          aria-label="Right aligned">
+          aria-pressed={editor.isActive({ textAlign: 'right' })}
+          aria-label="Right aligned"
+          title="Right aligned">
           <TextAlignRightIcon />
         </button>
       </div>
-      <div className="ToolbarSeparator" />
-      <button onClick={() => editor.chain().focus().toggleCodeBlock().run()} className={editor.isActive('codeBlock') ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'}>
+      <div className="ToolbarSeparator" role="separator" aria-orientation="vertical" />
+      <button type="button" onClick={() => editor.chain().focus().toggleCodeBlock().run()} className={editor.isActive('codeBlock') ? 'is-active ToolbarToggleItem' : 'ToolbarToggleItem'} aria-pressed={editor.isActive('codeBlock')} aria-label="Code block" title="Code block">
         Code
       </button>
       <FontSelect editor={ editor }/>
-      <FileMenu />
+      <FileMenu editor={ editor }/>
       </div>
     </div>
     )
