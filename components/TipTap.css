@@ -1,14 +1,120 @@
-@import '@radix-ui/colors/blackA.css';
+@import '@radix-ui/colors/black-alpha.css';
 @import '@radix-ui/colors/mauve.css';
 @import '@radix-ui/colors/violet.css';
 @import '@radix-ui/colors/green.css';
 
 
+.editorShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.editorBody,
+.editorBody > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ToolbarRoot {
+  border-bottom: 1px solid var(--mauve6);
+  padding: 0.5rem 0.75rem;
+  background: white;
+}
+
+.ToolbarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ToolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ToolbarToggleItem,
+.ToolbarMenuButton {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  border: 1px solid var(--mauve7);
+  background: white;
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+}
+
+.ToolbarToggleItem.is-active,
+.ToolbarMenuButton[data-open] {
+  background: var(--violet4);
+  outline: 1px solid var(--violet8);
+}
+
+.ToolbarToggleItem:focus-visible,
+.ToolbarMenuButton:focus-visible,
+.ToolbarMenuItem:focus-visible {
+  outline: 2px solid var(--violet8);
+  outline-offset: 2px;
+}
+
+.ToolbarSeparator {
+  width: 1px;
+  align-self: stretch;
+  border-left: 1px solid var(--mauve7);
+  margin: 0 0.25rem;
+}
+
+.ToolbarMenu {
+  z-index: 50;
+  min-width: 10rem;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0;
+  border-radius: 0.375rem;
+  background: white;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.ToolbarMenuItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.ToolbarMenuItem.is-active,
+.ToolbarMenuItem:hover {
+  background: var(--mauve3);
+}
+
+.ToolbarMenuItem.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ToolbarStatus {
+  margin-left: 0.5rem;
+  color: var(--mauve11);
+  font-size: 0.85rem;
+}
+
 .ProseMirror {
-  height: 90vh;
-  margin: 10px auto;
-  padding: 0px 1rem 0px 1em;
-  overflow-y: scroll;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 50vh;
+  margin: 10px 0;
+  padding: 0 1rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
 }
 
 .ProseMirror:focus {
@@ -87,5 +193,7 @@
 }
 
 .wordCount {
-color: var(--violet7)
+  color: var(--violet7);
+  margin: 0;
+  padding: 0 1rem 0.75rem;
 }

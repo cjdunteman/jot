@@ -32,12 +32,15 @@
   "include": [
     "types",
     "components",
+    "lib",
     ".next/types/**/*.ts",
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "lib/**/*.test.ts",
+    "lib/**/*.test.mts"
   ]
 }
